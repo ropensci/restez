@@ -14,7 +14,9 @@ be returned using the bit-level coding scheme of the ape package?
 Default FALSE.}
 }
 \value{
-named vector of sequences, if no results found NULL
+named vector of sequences (or \code{\link[ape:DNAbin]{ape::DNAbin()}} object if
+\code{dnabin = TRUE}); if no results found, \code{NULL} when \code{dnabin = FALSE} (raises
+an error when \code{dnabin = TRUE}).
 }
 \description{
 Return the sequence(s) for a record(s)
