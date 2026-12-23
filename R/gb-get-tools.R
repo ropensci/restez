@@ -74,7 +74,9 @@ gb_fasta_get <- function(id, width=70) {
 #' @param dnabin Logical vector of length 1; should the sequences
 #' be returned using the bit-level coding scheme of the ape package?
 #' Default FALSE.
-#' @return named vector of sequences, if no results found NULL
+#' @return named vector of sequences (or [ape::DNAbin()] object if
+#' `dnabin = TRUE`); if no results found, `NULL` when `dnabin = FALSE` (raises
+#' an error when `dnabin = TRUE`).
 #' @export
 #' @example examples/gb_sequence_get.R
 #' @seealso [ncbi_acc_get()]
@@ -95,6 +97,10 @@ gb_sequence_get <- function(id, dnabin = FALSE) {
   sqs <- sqs[order]
 
   if (isTRUE(dnabin)) {
+    if (is.null(sqs) || length(sqs) == 0) {
+      stop("Query resulted in no hits; no sequences found in database.",
+           call. = FALSE)
+    }
     sq_names <- names(sqs)
     sqs <- ape::as.DNAbin(strsplit(sqs, ""))
     names(sqs) <- sq_names

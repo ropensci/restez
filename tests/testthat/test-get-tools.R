@@ -40,6 +40,13 @@ test_that('gb_sequence_get() works', {
   id_3 <- id_2[c(2, 1)]
   seq_dnabin_3 <- gb_sequence_get(id = id_3, dnabin = TRUE)
   expect_equal(names(seq_dnabin_3), id_3)
+  # Test behavior when no hits are found
+  # https://github.com/ropensci/restez/issues/65
+  expect_null(gb_sequence_get(id = "notanid", dnabin = FALSE))
+  expect_error(
+    gb_sequence_get(id = "notanid", dnabin = TRUE),
+    "no hits"
+  )
 })
 test_that('gb_record_get() works', {
   id <- sample(ids, 1)
